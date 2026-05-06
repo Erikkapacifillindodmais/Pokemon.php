@@ -31,24 +31,36 @@ class Pokemon{
 
         if($n == 1){//Venceu
 
-            echo "Voce ganhou...". $pkmn -> nome ." ganhou ". $pkmn -> AumentarExperiencia($pkmn,$inimigo). " de experiênica.\n";
+            echo "Voce ganhou... ";
 
             $pkmn -> experiencia += $pkmn -> AumentarExperiencia($pkmn,$inimigo);
 
-            $pkmn -> AumentarNivel($pkmn);
+            
 
-         } else {
+         } else { //Perdeu
 
-            echo $pkmn -> nome . " desmaiou... voce perdeu.\n";
+            echo $pkmn -> nome . " desmaiou... voce perdeu. ";
 
             $pkmn -> experiencia += ($pkmn -> AumentarExperiencia($pkmn,$inimigo))/2;
 
-            $pkmn -> AumentarNivel($pkmn);
-
-            $pkmn -> AumentarVida($pkmn);
-
          }
-        
+
+         // Informa o usuario quanto de exprenica ganhou.
+
+        echo $pkmn -> nome . " ganhou " . $pkmn -> AumentarExperiencia($pkmn,$inimigo) . " de experiência. ";
+
+        if($pkmn -> AumentarNivel($pkmn)){ // Informa o usuario se seu pokemon aumentou de nivel
+
+            echo $pkmn -> nome ." Aumentou de nivel... nivel atual: ". $pkmn -> nivel . ".\n";
+
+        } else {
+
+            echo "\n";
+
+        }
+
+        $pkmn -> AumentarNivel($pkmn);
+
     }
 
     function AumentarNivel($pkmn){
@@ -58,6 +70,8 @@ class Pokemon{
         $pkmn -> experiencia = 0;
         $pkmn -> nivel ++;
 
+        $pkmn -> AumentarVida($pkmn);
+        
         return true;
 
         }else{
@@ -78,7 +92,7 @@ class Pokemon{
 
         $diferencaDeNivel = $inimigo -> nivel - $pkmn -> nivel ;
 
-        if( $diferencaDeNivel == 0){
+        if( $diferencaDeNivel <= 0){
 
             $diferencaDeNivel = 1 ;
 
@@ -87,6 +101,23 @@ class Pokemon{
         $experiencia = 10 * $diferencaDeNivel;
 
         return $experiencia;
+
+    }
+    function MostraAtributos($pkmn){
+
+        echo "\n";
+
+        echo $pkmn -> nome . " | Tipo: " . $pkmn -> tipo . " | Nivel: " . $pkmn -> nivel . " | Exp " . $pkmn -> experiencia . "\n\n";
+
+        echo "Atributos\n\n";
+
+        echo "Pontos de vida:". $pkmn -> pontosDeVida;
+
+        echo "\nAtaque:". $pkmn -> ataque;
+
+        echo "\nDefesa:". $pkmn -> defesa;
+
+        echo "\nVelocidade:". $pkmn -> velocidade . "\n\n";
 
     }
 
@@ -118,4 +149,9 @@ $pokemon2 = new Pokemon(
 
 $pokemon1 -> Batalhar($pokemon1,$pokemon2);
 
-print_r($pokemon1);
+$pokemon1 -> MostraAtributos($pokemon1);
+
+$pokemon2 -> Batalhar($pokemon2,$pokemon1);
+
+$pokemon2 -> MostraAtributos($pokemon2);
+
